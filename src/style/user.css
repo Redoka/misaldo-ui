@@ -1,0 +1,397 @@
+
+.user-page {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px;
+    color: #f8fafc;
+}
+
+.user-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.user-heading h1 {
+    margin: 0 0 8px;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.user-heading p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.user-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #1e293b;
+    color: #60a5fa;
+    font-size: 21px;
+    border: 1px solid #334155;
+}
+
+.user-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    align-items: start;
+}
+
+.user-card {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 24px;
+    min-width: 0;
+}
+
+.user-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 25px;
+}
+
+.user-card-heading > div:nth-child(2) {
+    flex: 1;
+}
+
+.user-card-heading h2 {
+    margin: 0 0 5px;
+    font-size: 17px;
+    font-weight: 650;
+}
+
+.user-card-heading p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.user-card-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+}
+
+.user-card-icon.blue {
+    background: rgba(37, 99, 235, 0.16);
+    color: #60a5fa;
+}
+
+.user-card-icon.green {
+    background: rgba(34, 197, 94, 0.13);
+    color: #22c55e;
+}
+
+.user-card-icon.orange {
+    background: rgba(249, 115, 22, 0.13);
+    color: #fb923c;
+}
+
+.user-edit-button {
+    width: 35px;
+    height: 35px;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    background: transparent;
+    color: #94a3b8;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.user-edit-button:hover {
+    background: #273449;
+    color: #60a5fa;
+    border-color: #60a5fa;
+}
+
+.user-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 19px;
+}
+
+.user-field label {
+    color: #cbd5e1;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.user-field input {
+    width: 100%;
+    min-width: 0;
+    height: 43px;
+    padding: 0 13px;
+    border-radius: 8px;
+    border: 1px solid #334155;
+    background: #0f172a;
+    color: #f8fafc;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+    box-sizing: border-box;
+}
+
+.user-field input:focus {
+    border-color: #60a5fa;
+}
+
+.user-field input:disabled {
+    color: #94a3b8;
+    background: #172235;
+    cursor: not-allowed;
+}
+
+.user-field input::placeholder {
+    color: #64748b;
+}
+
+.user-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.user-button {
+    min-height: 41px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 0 17px;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.user-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.user-button.primary {
+    background: #22c55e;
+    color: #052e16;
+}
+
+.user-button.primary:hover:not(:disabled) {
+    background: #16a34a;
+    transform: translateY(-1px);
+}
+
+.user-button.secondary {
+    background: #334155;
+    color: #e2e8f0;
+}
+
+.user-button.secondary:hover {
+    background: #475569;
+}
+
+.user-button.full {
+    width: 100%;
+}
+
+.user-subsection-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 5px 0 20px;
+    color: #22c55e;
+}
+
+.user-subsection-title h3 {
+    margin: 0;
+    color: #f8fafc;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.user-section-divider {
+    height: 1px;
+    background: #334155;
+    margin: 27px 0;
+}
+
+.user-percent-input {
+    position: relative;
+}
+
+.user-percent-input input {
+    padding-right: 40px;
+}
+
+.user-percent-input span {
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    font-size: 14px;
+    pointer-events: none;
+}
+
+.user-savings-preview {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin: 5px 0 22px;
+}
+
+.user-savings-track {
+    flex: 1;
+    height: 8px;
+    background: #0f172a;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.user-savings-progress {
+    height: 100%;
+    background: #22c55e;
+    border-radius: 20px;
+    transition: width 0.25s;
+}
+
+.user-savings-preview span {
+    min-width: 90px;
+    text-align: right;
+    color: #22c55e;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.user-security-card {
+    grid-column: 1 / -1;
+}
+
+.user-security-card form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 20px;
+}
+
+.user-security-card .user-button {
+    align-self: end;
+    justify-self: start;
+    margin-bottom: 19px;
+}
+
+.user-password-input {
+    position: relative;
+}
+
+.user-password-input input {
+    padding-right: 45px;
+}
+
+.user-password-input button {
+    position: absolute;
+    top: 50%;
+    right: 13px;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: #94a3b8;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.user-password-input button:hover {
+    color: #60a5fa;
+}
+
+.user-message {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 15px;
+    border-radius: 9px;
+    margin-bottom: 20px;
+    font-size: 13px;
+}
+
+.user-message button {
+    margin-left: auto;
+    border: none;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.user-message.success {
+    background: rgba(34, 197, 94, 0.1);
+    border: 1px solid rgba(34, 197, 94, 0.3);
+    color: #4ade80;
+}
+
+.user-message.error {
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: #f87171;
+}
+
+.user-loading {
+    padding: 60px 20px;
+    text-align: center;
+    color: #94a3b8;
+}
+
+@media (max-width: 850px) {
+    .user-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .user-security-card {
+        grid-column: auto;
+    }
+}
+
+@media (max-width: 600px) {
+    .user-page {
+        padding: 20px 14px;
+    }
+
+    .user-heading h1 {
+        font-size: 24px;
+    }
+
+    .user-card {
+        padding: 18px;
+    }
+
+    .user-security-card form {
+        grid-template-columns: 1fr;
+    }
+
+    .user-security-card .user-button {
+        margin-top: 5px;
+    }
+
+    .user-form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .user-form-actions .user-button {
+        width: 100%;
+    }
+}

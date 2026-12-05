@@ -1,0 +1,295 @@
+
+:root {
+    /* Fondos */
+    --bg-main: #0f172a;
+    --bg-card: #1e293b;
+    --bg-card-hover: #273449;
+    --bg-input: #0f172a;
+    --bg-secondary: #334155;
+
+    /* Bordes */
+    --border-main: #334155;
+    --border-light: #475569;
+
+    /* Textos */
+    --text-main: #f8fafc;
+    --text-normal: #cbd5e1;
+    --text-muted: #94a3b8;
+
+    /* Colores principales */
+    --primary: #2563eb;
+    --primary-light: #60a5fa;
+    --success: #22c55e;
+    --danger: #ef4444;
+
+    /* Gastos e ingresos */
+    --expense: #ef4444;
+    --income: #22c55e;
+}
+
+body,
+.app-layout {
+    background: var(--bg-main);
+    color: var(--text-main);
+}
+
+.transactions-page {
+    color: var(--text-main);
+}
+
+.budget-summary,
+.budget-progress,
+.empty-movements,
+.budget-card,
+.movement-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-main);
+    color: var(--text-main);
+}
+
+.budget-summary,
+.movement-card {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.movement-card:hover,
+.budget-card:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--primary-light);
+}
+
+.stat-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-main);
+}
+
+.stat-card span {
+    color: var(--text-normal);
+}
+
+.stat-card strong {
+    color: var(--text-main);
+}
+
+.budget-heading h2,
+.movements-heading h2,
+.empty-movements h3,
+.movement-info h3,
+.budget-card h3 {
+    color: var(--text-main);
+}
+
+.budget-heading p,
+.movements-heading p,
+.budget-progress p,
+.empty-movements p,
+.movement-details,
+.budget-card p,
+.budget-dates {
+    color: var(--text-muted);
+}
+
+.section-label,
+.welcome-label {
+    color: var(--primary-light);
+}
+
+.progress-heading {
+    color: var(--text-normal);
+}
+
+.budget-progress {
+    background: var(--bg-secondary);
+}
+
+.progress-track {
+    background: #475569;
+}
+
+.progress-fill {
+    background: linear-gradient(
+        90deg,
+        var(--primary),
+        var(--primary-light)
+    );
+}
+
+.progress-heading strong {
+    color: var(--primary-light);
+}
+
+.movement-icon.gasto,
+.movement-type.gasto {
+    background: rgba(239, 68, 68, 0.15);
+    color: #f87171;
+}
+
+.movement-icon.ingreso,
+.movement-type.ingreso {
+    background: rgba(34, 197, 94, 0.15);
+    color: #4ade80;
+}
+
+.movement-amount.gasto {
+    color: #f87171;
+}
+
+.movement-amount.ingreso {
+    color: #4ade80;
+}
+
+.primary-button,
+.add-budget-button,
+.add-budget-btn {
+    background: var(--success);
+    color: white;
+}
+
+.primary-button:hover,
+.add-budget-button:hover,
+.add-budget-btn:hover {
+    background: var(--primary);
+}
+
+.secondary-button {
+    background: var(--bg-secondary);
+    color: var(--text-normal);
+}
+
+.secondary-button:hover {
+    background: #475569;
+    color: white;
+}
+
+.budget-amount {
+    color: var(--success);
+}
+
+.budget-amount.negative,
+.negative {
+    color: var(--danger) !important;
+}
+
+.delete-budget {
+    color: var(--danger);
+}
+
+.modal,
+.budget-modal,
+.delete-modal {
+    background: var(--bg-card);
+    color: var(--text-main);
+    border: 1px solid var(--border-main);
+}
+
+.modal-heading h2,
+.modal-header h2,
+.delete-modal h2 {
+    color: var(--text-main);
+}
+
+.modal form label,
+.budget-modal label {
+    color: var(--text-normal);
+}
+
+.modal form input,
+.modal form select,
+.modal input,
+.modal select,
+.modal textarea,
+.budget-modal input:not([type="checkbox"]) {
+    background: var(--bg-input);
+    color: var(--text-main);
+    border: 1px solid var(--border-light);
+}
+
+.modal input::placeholder,
+.modal textarea::placeholder,
+.budget-modal input::placeholder {
+    color: var(--text-muted);
+}
+
+.modal input:focus,
+.modal select:focus,
+.modal textarea:focus,
+.budget-modal input:focus {
+    border-color: var(--primary-light);
+    background: var(--bg-input);
+}
+
+.modal select option {
+    background: var(--bg-card);
+    color: var(--text-main);
+}
+
+.delete-modal p {
+    color: var(--text-normal);
+}
+
+.delete-modal strong {
+    color: var(--text-main);
+}
+
+.delete-modal .delete-warning {
+    color: #f87171;
+}
+
+.delete-modal-icon {
+    background: rgba(239, 68, 68, 0.15);
+    color: #f87171;
+}
+
+.new-category-checkbox {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-main);
+}
+
+.new-category-checkbox label {
+    color: var(--text-normal);
+}
+
+.home-header {
+    background: var(--bg-main);
+    color: var(--text-main);
+    border-bottom-color: var(--border-main);
+}
+
+.user-dropdown {
+    background: var(--bg-card);
+    border-color: var(--border-main);
+}
+
+.user-dropdown button {
+    color: var(--text-normal);
+}
+
+.user-dropdown button:hover {
+    background: var(--bg-secondary);
+    color: white;
+}
+
+.header-navigation {
+    border-bottom-color: var(--border-main);
+}
+
+.nav-item {
+    color: var(--text-muted);
+}
+
+.nav-item.active {
+    color: var(--primary-light);
+    border-bottom-color: var(--primary);
+}
+
+input,
+select,
+textarea {
+    accent-color: var(--primary);
+}
+
+@media (max-width: 600px) {
+    .transactions-page {
+        background: transparent;
+    }
+}
