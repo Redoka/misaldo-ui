@@ -17,7 +17,7 @@ faUser,
 
 import "../style/user.css";
 
-const API_URL = "http://localhost:9100";
+const API_URL = `${API_URL}`;
 
 function getUserIdFromToken(token) {
     try {

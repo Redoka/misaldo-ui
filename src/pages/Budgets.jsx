@@ -51,13 +51,13 @@ function Budgets() {
         loadBudgets();
         loadUser();
     }, []);
-
+    const API_URL = import.meta.env.VITE_API_URL;
     const loadUser = async () => {
         try {
             const idUsuario = localStorage.getItem("idUsuario");
 
             const res = await fetch(
-                    `http://localhost:9100/users/user/${idUsuario}`,
+                    `${API_URL}/users/user/${idUsuario}`,
                     {
                         headers: {
                             "Authorization": `Bearer ${localStorage.getItem("token")}`
@@ -83,7 +83,7 @@ function Budgets() {
     const loadBudgets = async () => {
         try {
             const res = await fetch(
-                    `http://localhost:9100/periods/period/${id}`,
+                     `${API_URL}/periods/period/${id}`,
                     {
                         headers: {
                             "Authorization": `Bearer ${localStorage.getItem("token")}`
@@ -124,7 +124,7 @@ function Budgets() {
 
         try {
             const res = await fetch(
-                    `http://localhost:9100/periods/delete/${budgetToDelete.id}`,
+                    `${API_URL}/periods/delete/${budgetToDelete.id}`,
                     {
                         method: "DELETE",
                         headers: {
@@ -197,7 +197,7 @@ function Budgets() {
         };
 
         try {
-            const res = await fetch("http://localhost:9100/periods/save", {
+            const res = await fetch(`${API_URL}/periods/save`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -448,7 +448,7 @@ function Budgets() {
                                                 checked={usarPorcentajeHabitual}
                                                 onChange={(e) =>
                                                                 setUsarPorcentajeHabitual(e.target.checked)
-                                                                                                                                                                                                                                                                                        }
+                                                                                                                                                                                                                                                                                                                                }
                                                 />
                                             Usar mi porcentaje de ahorro habitual
                                         </label>

@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import "../style/transactions.css";
 
-const API_URL = "http://localhost:9100";
+const API_URL = `${API_URL}`;
 
 function getUserIdFromToken(token) {
     try {

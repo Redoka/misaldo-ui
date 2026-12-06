@@ -14,7 +14,7 @@ function LoginPage() {
 
     const login = async () => {
         try {
-            const res = await fetch("http://localhost:9100/users/login", {
+            const res = await fetch(`${API_URL}/users/login`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"

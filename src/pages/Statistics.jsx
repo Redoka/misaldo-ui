@@ -18,7 +18,7 @@ ResponsiveContainer,
 
 import "../style/statistics.css";
 
-const API_URL = "http://localhost:9100";
+const API_URL = `${API_URL}`;
 
 function Statistics() {
 
