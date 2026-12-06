@@ -75,22 +75,12 @@
         flex-shrink: 0;
     }
 
-    .user-menu {
-        position: relative;
-    }
-
-    .user-menu-button {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-
     .header-content {
-        display: none;
+        display: none !important;
     }
 
     .header-navigation {
-        display: none;
+        display: none !important;
         position: absolute;
         top: 100%;
         left: auto;
@@ -111,8 +101,7 @@
     }
 
     .header-navigation.mobile-open {
-        display: flex;
-        animation: menuFloatIn 0.18s ease-out;
+        display: flex !important;
     }
 
     .nav-item {

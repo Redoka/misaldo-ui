@@ -57,7 +57,6 @@ function App() {
                         <PrivateRoute>
                             <div className="app-layout">
                                 <header className="home-header">
-
                                     <div className="header-top">
                                         <div className="header-brand">
                                             <div className="brand-icon">
@@ -68,9 +67,10 @@ function App() {
 
                                         <div className="header-actions">
                                             <button
+                                                type="button"
                                                 className="mobile-menu-button"
                                                 onClick={() => {
-                                                    setShowMobileMenu(!showMobileMenu);
+                                                    setShowMobileMenu(prev => !prev);
                                                     setShowUserMenu(false);
                                                 }}
                                                 aria-label={
@@ -92,9 +92,10 @@ function App() {
 
                                             <div className="user-menu">
                                                 <button
+                                                    type="button"
                                                     className="user-menu-button"
                                                     onClick={() => {
-                                                        setShowUserMenu(!showUserMenu);
+                                                        setShowUserMenu(prev => !prev);
                                                         setShowMobileMenu(false);
                                                     }}
                                                     aria-label="Menú de usuario"
@@ -109,6 +110,7 @@ function App() {
                                                 {showUserMenu && (
                                                     <div className="user-dropdown">
                                                         <button
+                                                            type="button"
                                                             onClick={() => {
                                                                 closeMenus();
                                                                 navigate("/profile");
@@ -118,7 +120,10 @@ function App() {
                                                             Mi perfil
                                                         </button>
 
-                                                        <button onClick={logout}>
+                                                        <button
+                                                            type="button"
+                                                            onClick={logout}
+                                                        >
                                                             <i className="fa-solid fa-right-from-bracket"></i>
                                                             Cerrar sesión
                                                         </button>
