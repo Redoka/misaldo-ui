@@ -51,7 +51,10 @@ function App() {
 
                                     <button
                                         className="mobile-menu-button"
-                                        onClick={() => setShowMobileMenu(!showMobileMenu)}
+                                        onClick={() => {
+                                            setShowMobileMenu(!showMobileMenu);
+                                            setShowUserMenu(false);
+                                        }}
                                         aria-label={showMobileMenu ? "Cerrar navegación" : "Abrir navegación"}
                                         aria-expanded={showMobileMenu}
                                     >
