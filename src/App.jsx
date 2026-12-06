@@ -6,7 +6,7 @@ Routes,
         Link,
         useNavigate,
         useLocation
-} from "react-router-dom";
+        } from "react-router-dom";
 
 import { ToastProvider } from "./pages/components/Toast";
 import "./style/toast.css";
@@ -80,29 +80,14 @@ function App() {
                                                             </div>
                                                             <i className="fa-solid fa-chevron-down"></i>
                                                         </button>
-                    
-                                                        <button
-                                                            type="button"
-                                                            className="mobile-menu-button"
-                                                            onClick={() => {
-                                        setShowMobileMenu(prev => !prev);
-                                        setShowUserMenu(false);
-                                    }}
-                                                            aria-label={showMobileMenu ? "Cerrar navegación" : "Abrir navegación"}
-                                                            aria-expanded={showMobileMenu}
-                                                            aria-controls="main-navigation">
-                                                            <i className={`fa-solid ${showMobileMenu ? "fa-xmark" : "fa-bars"}`}></i>
-                                                        </button>
-                    
-                    
                                                         {showUserMenu && (
                                                 <div className="user-dropdown">
                                                     <button
                                                         type="button"
                                                         onClick={() => {
-                                                        closeMenus();
-                                                        navigate("/profile");
-                                                    }}>
+                                                                                                    closeMenus();
+                                                                                                    navigate("/profile");
+                                                                                                }}>
                                                         <i className="fa-solid fa-user-gear"></i> Mi perfil
                                                     </button>
             
@@ -111,7 +96,7 @@ function App() {
                                                         Cerrar sesión
                                                     </button>
                                                 </div>
-                                            )}
+                                                                                )}
                                                     </div>
                                                 </div>
                                             </div>
@@ -152,6 +137,21 @@ function App() {
                                                 <span>Estadísticas</span>
                                                 </Link>
                                             </nav>
+                    
+                    
+                                            <button
+                                                type="button"
+                                                className="mobile-menu-button"
+                                                onClick={() => {
+                                                                    setShowMobileMenu(prev => !prev);
+                                                                    setShowUserMenu(false);
+                                                                }}
+                                                aria-label={showMobileMenu ? "Cerrar navegación" : "Abrir navegación"}
+                                                aria-expanded={showMobileMenu}
+                                                aria-controls="main-navigation">
+                                                <i className={`fa-solid ${showMobileMenu ? "fa-xmark" : "fa-bars"}`}></i>
+                                            </button>
+                    
                                         </header>
                     
                                         <Routes>
