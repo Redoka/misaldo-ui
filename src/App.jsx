@@ -10,10 +10,10 @@ Routes,
 
 import { ToastProvider } from "./pages/components/Toast";
 import "./style/toast.css";
-import "./App.css";
 import "./style/budgets.css";
 import "./style/transactions.css";
 import "./style/theme.css";
+import "./App.css";
 
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
