@@ -6,7 +6,7 @@ Routes,
         Link,
         useNavigate,
         useLocation
-} from "react-router-dom";
+        } from "react-router-dom";
 import { ToastProvider } from "./pages/components/Toast";
 import "./style/toast.css";
 import "./App.css";
@@ -30,7 +30,7 @@ function App() {
     const location = useLocation();
 
     const [showUserMenu, setShowUserMenu] = useState(false);
-
+    const [showMobileMenu, setShowMobileMenu] = useState(false);
     return (
             <ToastProvider>
                 <Routes>
@@ -130,50 +130,47 @@ function App() {
                         
                                                 </div>
                         
-                                                <nav className="header-navigation">
+                                                <button
+                                                    className="mobile-menu-button"
+                                                    onClick={() => setShowMobileMenu(!showMobileMenu)}
+                                                    aria-label="Abrir menú de navegación"
+                                                    >
+                                                    <i className={`fa-solid ${showMobileMenu ? "fa-xmark" : "fa-bars"}`}></i>
+                                                </button>
+                        
+                                                <nav className={`header-navigation ${showMobileMenu ? "mobile-open" : ""}`}>
                         
                                                     <Link
-                                                        className={`nav-item ${
-                                                                                location.pathname === "/" ? "active" : ""
-                                                                                }`}
+                                                        className={`nav-item ${location.pathname === "/" ? "active" : ""}`}
                                                         to="/"
+                                                        onClick={() => setShowMobileMenu(false)}
                                                         >
                                                     <i className="fa-solid fa-house"></i>
                                                     Inicio
                                                     </Link>
                         
                                                     <Link
-                                                        className={`nav-item ${
-                                                                                location.pathname.startsWith("/budgets") ||
-                                                                                location.pathname.startsWith("/transactions")
-                                                                                ? "active"
-                                                                                : ""
-                                                                                }`}
+                                                        className={`nav-item ${location.pathname.startsWith("/budgets") || location.pathname.startsWith("/transactions") ? "active" : ""}`}
                                                         to="/budgets"
+                                                        onClick={() => setShowMobileMenu(false)}
                                                         >
                                                     <i className="fa-solid fa-wallet"></i>
                                                     Presupuestos
                                                     </Link>
                         
                                                     <Link
-                                                        className={`nav-item ${
-                                                                                location.pathname.startsWith("/categories")
-                                                                                ? "active"
-                                                                                : ""
-                                                                                }`}
+                                                        className={`nav-item ${location.pathname.startsWith("/categories") ? "active" : "" }`}
                                                         to="/categories"
+                                                        onClick={() => setShowMobileMenu(false)}
                                                         >
                                                     <i className="fa-solid fa-tags"></i>
                                                     Categorías
                                                     </Link>
                         
                                                     <Link
-                                                        className={`nav-item ${
-                                                                                location.pathname.startsWith("/statistics")
-                                                                                ? "active"
-                                                                                : ""
-                                                                                }`}
+                                                        className={`nav-item ${location.pathname.startsWith("/statistics") ? "active" : ""}`}
                                                         to="/statistics"
+                                                        onClick={() => setShowMobileMenu(false)}
                                                         >
                                                     <i className="fa-solid fa-chart-pie"></i>
                                                     Estadísticas
@@ -185,35 +182,17 @@ function App() {
                         
                                             <Routes>
                         
-                                                <Route
-                                                    path="/"
-                                                    element={ < Dashboard / > }
-                                                    />
+                                                <Route path="/"element={ < Dashboard / > }/>
                         
-                                                <Route
-                                                    path="/profile"
-                                                    element={ < User / > }
-                                                    />
+                                                <Route path="/profile"element={ < User / > }/>
                         
-                                                <Route
-                                                    path="/budgets"
-                                                    element={ < Budgets / > }
-                                                    />
+                                                <Route path="/budgets" element={ < Budgets / > }/>
                         
-                                                <Route
-                                                    path="/categories"
-                                                    element={ < Categories / > }
-                                                    />
+                                                <Route path="/categories" element={ < Categories / > }/>
                         
-                                                <Route
-                                                    path="/transactions/:id"
-                                                    element={ < Transactions / > }
-                                                    />
+                                                <Route path="/transactions/:id" element={ < Transactions / > }/>
                         
-                                                <Route
-                                                    path="/statistics"
-                                                    element={ < Statistics / > }
-                                                    />
+                                                <Route path="/statistics" element={ < Statistics / > }/>
                         
                                             </Routes>
                         
@@ -225,7 +204,7 @@ function App() {
                         
                             </Routes>
                         </ToastProvider>
-                                                                );
-                                                    }
+                                                            );
+                                                }
 
-                                                    export default App;
+                                                export default App;
