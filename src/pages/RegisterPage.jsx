@@ -68,7 +68,7 @@ function RegisterPage() {
                     <button type="submit">Register</button>
             
                     <p onClick={() => navigate("/login")}>
-                        Already have an account? Login
+                       ¿Ya tienes cuenta? ¡Logueate!
                     </p>
                 </form>
             </div>
