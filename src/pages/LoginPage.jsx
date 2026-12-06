@@ -14,6 +14,50 @@ function LoginPage() {
 
     const API_URL = import.meta.env.VITE_API_URL;
 
+//    const login = async () => {
+//        try {
+//            const res = await fetch(`${API_URL}/users/login`, {
+//                method: "POST",
+//                headers: {
+//                    "Content-Type": "application/json"
+//                },
+//                body: JSON.stringify(form)
+//            });
+//
+//            if (!res.ok) {
+//                throw new Error("Login failed");
+//            }
+//
+//            const token  = await res.text();
+//
+//            console.log("Respuesta del backend:", token);
+//            console.log("Tipo de respuesta:", res.headers.get("content-type"));
+//
+//            const parts = token?.split(".");
+//
+//            if (!token || parts.length !== 3 || !parts[1]) {
+//                throw new Error("Token JWT no válido");
+//            }
+//
+//            const payloadBase64 = parts[1]
+//                    .replace(/-/g, "+")
+//                    .replace(/_/g, "/");
+//
+//            const payload = JSON.parse(atob(payloadBase64));
+//
+//            localStorage.setItem("token", token);
+//            localStorage.setItem("username", payload.sub);
+//            localStorage.setItem("idUsuario", payload.id);
+//            localStorage.setItem("porcentajePorDefecto", payload.porcentaje_por_defecto);
+//
+//            navigate("/");
+//
+//        } catch (err) {
+//            console.error(err);
+//            alert("Usuario o contraseña incorrecta");
+//        }
+//    };
+
     const login = async () => {
         try {
             const res = await fetch(`${API_URL}/users/login`, {
@@ -24,19 +68,28 @@ function LoginPage() {
                 body: JSON.stringify(form)
             });
 
+            console.log("HTTP status:", res.status);
+            console.log("HTTP OK:", res.ok);
+            console.log("URL:", res.url);
+
+            const respuesta = await res.text();
+
+            console.log("Longitud respuesta:", respuesta.length);
+            console.log("Respuesta:", respuesta || "[VACÍA]");
+
             if (!res.ok) {
-                throw new Error("Login failed");
+                throw new Error(respuesta || "Error en login");
             }
 
-            const token  = await res.text();
+            if (!respuesta) {
+                throw new Error("El backend ha devuelto una respuesta vacía");
+            }
 
-            console.log("Respuesta del backend:", token);
-            console.log("Tipo de respuesta:", res.headers.get("content-type"));
+            const token = respuesta;
+            const parts = token.split(".");
 
-            const parts = token?.split(".");
-
-            if (!token || parts.length !== 3 || !parts[1]) {
-                throw new Error("Token JWT no válido");
+            if (parts.length !== 3) {
+                throw new Error("El formato JWT no es válido");
             }
 
             const payloadBase64 = parts[1]
@@ -54,7 +107,7 @@ function LoginPage() {
 
         } catch (err) {
             console.error(err);
-            alert("Usuario o contraseña incorrecta");
+            alert(err.message);
         }
     };
 
@@ -69,7 +122,7 @@ function LoginPage() {
                         placeholder="username"
                         onChange={e =>
                                 setForm({...form, username: e.target.value})
-                                                                                            }
+                                                                                                        }
                         />
             
                     <input
@@ -78,7 +131,7 @@ function LoginPage() {
                         placeholder="password"
                         onChange={e =>
                                 setForm({...form, password: e.target.value})
-                                                                                            }
+                                                                                                        }
                         />
             
                     <button className="login-button" onClick={login}>
