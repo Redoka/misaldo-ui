@@ -12,6 +12,8 @@ function LoginPage() {
         password: ""
     });
 
+    const API_URL = import.meta.env.VITE_API_URL;
+
     const login = async () => {
         try {
             const res = await fetch(`${API_URL}/users/login`, {
@@ -56,7 +58,7 @@ function LoginPage() {
                         placeholder="username"
                         onChange={e =>
                                 setForm({...form, username: e.target.value})
-                                                        }
+                                                                    }
                         />
             
                     <input
@@ -65,7 +67,7 @@ function LoginPage() {
                         placeholder="password"
                         onChange={e =>
                                 setForm({...form, password: e.target.value})
-                                                        }
+                                                                    }
                         />
             
                     <button className="login-button" onClick={login}>

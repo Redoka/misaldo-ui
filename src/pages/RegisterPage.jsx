@@ -11,6 +11,8 @@ function RegisterPage() {
         password: ""
     });
 
+    const API_URL = import.meta.env.VITE_API_URL;
+
     const handleSubmit = async (e) => {
         e.preventDefault();
 
@@ -48,7 +50,7 @@ function RegisterPage() {
                         value={form.username}
                         onChange={(e) =>
                                 setForm({...form, username: e.target.value})
-                      }
+                                  }
                         required
                         />
             
@@ -59,7 +61,7 @@ function RegisterPage() {
                         value={form.password}
                         onChange={(e) =>
                                 setForm({...form, password: e.target.value})
-                      }
+                                  }
                         required
                         />
             
