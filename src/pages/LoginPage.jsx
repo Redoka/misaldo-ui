@@ -28,7 +28,10 @@ function LoginPage() {
                 throw new Error("Login failed");
             }
 
-            const token = await res.text();
+            const token  = await res.text();
+
+            console.log("Respuesta del backend:", token);
+            console.log("Tipo de respuesta:", res.headers.get("content-type"));
 
             const parts = token?.split(".");
 
@@ -66,7 +69,7 @@ function LoginPage() {
                         placeholder="username"
                         onChange={e =>
                                 setForm({...form, username: e.target.value})
-                                                                                }
+                                                                                            }
                         />
             
                     <input
@@ -75,7 +78,7 @@ function LoginPage() {
                         placeholder="password"
                         onChange={e =>
                                 setForm({...form, password: e.target.value})
-                                                                                }
+                                                                                            }
                         />
             
                     <button className="login-button" onClick={login}>
