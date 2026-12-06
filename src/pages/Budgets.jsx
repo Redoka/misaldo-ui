@@ -27,11 +27,12 @@ function Budgets() {
     const [usuario, setUsuario] = useState(null);
 
     const parseNumber = (value) => {
-        if (!value)
+        if (value === null || value === undefined || value === "") {
             return 0;
+        }
 
         return Number(
-                value
+                String(value)
                 .trim()
                 .replace(/\./g, "")
                 .replace(",", ".")
@@ -83,7 +84,7 @@ function Budgets() {
     const loadBudgets = async () => {
         try {
             const res = await fetch(
-                     `${API_URL}/periods/period/${id}`,
+                    `${API_URL}/periods/period/${id}`,
                     {
                         headers: {
                             "Authorization": `Bearer ${localStorage.getItem("token")}`
@@ -448,7 +449,7 @@ function Budgets() {
                                                 checked={usarPorcentajeHabitual}
                                                 onChange={(e) =>
                                                                 setUsarPorcentajeHabitual(e.target.checked)
-                                                                                                                                                                                                                                                                                                                                }
+                                                                                                                                                                                                                                                                                                                                                    }
                                                 />
                                             Usar mi porcentaje de ahorro habitual
                                         </label>

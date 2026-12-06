@@ -19,14 +19,26 @@ const API_URL = import.meta.env.VITE_API_URL;
 
 function getUserIdFromToken(token) {
     try {
-        const payload = token.split(".")[1];
+        if (!token || typeof token !== "string") {
+            return null;
+        }
+
+        const parts = token.split(".");
+
+        if (parts.length !== 3 || !parts[1]) {
+            return null;
+        }
+
+        const payload = parts[1];
+
         const base64 = payload
-                .replace(/-/g, "+")
-                .replace(/_/g, "/");
+            .replace(/-/g, "+")
+            .replace(/_/g, "/");
 
         const decoded = JSON.parse(atob(base64));
 
-        return Number(decoded.id);
+        return decoded.id ? Number(decoded.id) : null;
+
     } catch (error) {
         console.error("Error leyendo el token:", error);
         return null;

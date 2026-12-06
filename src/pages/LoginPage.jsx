@@ -30,9 +30,17 @@ function LoginPage() {
 
             const token = await res.text();
 
-            const payload = JSON.parse(
-                    atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))
-                    );
+            const parts = token?.split(".");
+
+            if (!token || parts.length !== 3 || !parts[1]) {
+                throw new Error("Token JWT no válido");
+            }
+
+            const payloadBase64 = parts[1]
+                    .replace(/-/g, "+")
+                    .replace(/_/g, "/");
+
+            const payload = JSON.parse(atob(payloadBase64));
 
             localStorage.setItem("token", token);
             localStorage.setItem("username", payload.sub);
@@ -58,7 +66,7 @@ function LoginPage() {
                         placeholder="username"
                         onChange={e =>
                                 setForm({...form, username: e.target.value})
-                                                                    }
+                                                                                }
                         />
             
                     <input
@@ -67,7 +75,7 @@ function LoginPage() {
                         placeholder="password"
                         onChange={e =>
                                 setForm({...form, password: e.target.value})
-                                                                    }
+                                                                                }
                         />
             
                     <button className="login-button" onClick={login}>
