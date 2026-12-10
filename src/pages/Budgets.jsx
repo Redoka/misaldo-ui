@@ -182,7 +182,7 @@ function Budgets() {
         const nuevoPresupuesto = {
             nombre: formData.get("nombre"),
             fechaInicio: formData.get("fechaInicio"),
-            fechaFin: formData.get("fechaFin") || null,
+            fechaFin: null,
 
             idUsuario: {
                 id: idUsuario
@@ -393,12 +393,6 @@ function Budgets() {
                                             type="date"
                                             name="fechaInicio"
                                             required
-                                            />
-                    
-                                        <label>Fecha de fin</label>
-                                        <input
-                                            type="date"
-                                            name="fechaFin"
                                             />
                     
                                         <h3>Salario inicial</h3>
