@@ -115,6 +115,8 @@ function Transactions() {
 
             const budgetData = await budgetResponse.json();
             const movementsData = await movementsResponse.json();
+            console.log("MOVIMIENTOS:", movementsData);
+            console.log("CATEGORÍA:", movementsData[0]?.idCategoria);
             const categoriesData = await categoriesResponse.json();
 
             setBudget(budgetData);
@@ -681,7 +683,6 @@ function Transactions() {
                                                         <i className="fa-regular fa-calendar"></i>
                                                         {formatDate(getInputDate(movement.fecha))}
                                                     </span>
-                            
                                                     <span>
                                                         <i className="fa-solid fa-tag"></i>
                                                         {movement.idCategoria?.nombre || "Sin categoría"}
