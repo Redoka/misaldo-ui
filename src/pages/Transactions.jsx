@@ -92,7 +92,7 @@ function Transactions() {
                                 {headers}
                         ),
                         fetch(
-                                `${API_URL}/transactions/user/${idUsuario}`,
+                                `${API_URL}/transactions/period/${id}`,
                                 {headers}
                         ),
                         fetch(
