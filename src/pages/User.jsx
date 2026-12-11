@@ -169,6 +169,7 @@ function User() {
             if (!response.ok) {
                 throw new Error(await response.text() || "No se ha podido actualizar el perfil.");
             }
+            localStorage.setItem("username", profileForm.username.trim());
 
             setEditingProfile(false);
             setMessage("Datos personales actualizados correctamente.");
@@ -214,7 +215,7 @@ function User() {
                         await response.text() || "No se ha podido actualizar el porcentaje."
                         );
             }
-
+            localStorage.setItem("porcentajePorDefecto", String(percent));
             setMessage("Porcentaje de ahorro actualizado correctamente.");
             await loadUser();
 
